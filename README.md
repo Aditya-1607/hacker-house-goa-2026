@@ -44,13 +44,10 @@ The application provides a simple, responsive, and user-friendly experience with
 ```text
 hacker-house-goa-2026/
 │
-├── assets/
-│   └── id-template.jpg
-│
+├── id-template.jpg
 ├── index.html
 ├── style.css
 ├── script.js
-│
 └── README.md
 ```
 
