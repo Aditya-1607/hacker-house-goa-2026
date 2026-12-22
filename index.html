@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+<title>Hacker House Goa '26 — ID Pass Generator</title>
+<meta name="description" content="Generate your official Hacker House Goa 2026 Builder ID pass.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Kalam:wght@400;700&family=Space+Mono:wght@400;700&family=Caveat:wght@700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ LANDING ============ -->
+<section id="landing" class="landing">
+  <div class="landing-content">
+    <p class="landing-tag">#FrameInGoa</p>
+    <h1 class="landing-title">
+      <span class="line1">HACKER</span>
+      <span class="line2">HOUSE <em>Goa</em></span>
+      <span class="line3">'26</span>
+    </h1>
+    <p class="landing-sub">Build. Connect. Ship.</p>
+    <p class="landing-desc">Create your official Builder ID pass for Hacker House Goa 2026 — upload a photo, drop your details, and get your card in seconds.</p>
+    <button type="button" class="btn-scroll" id="scrollToForm">Make My ID <span aria-hidden="true">↓</span></button>
+  </div>
+</section>
+
+<!-- ============ FORM ============ -->
+<section id="form-section" class="form-section">
+  <div class="form-wrap">
+    <h2 class="form-heading">Build your Builder ID</h2>
+    <p class="form-subheading">Fill in your details below — takes 30 seconds.</p>
+
+    <form id="idForm" novalidate>
+
+      <div class="field">
+        <label for="photoInput">Upload Your Photo</label>
+        <div class="upload-box" id="uploadBox" tabindex="0" role="button" aria-label="Upload your photo">
+          <input type="file" id="photoInput" accept="image/jpeg,image/jpg,image/png,image/webp" hidden>
+          <div class="upload-empty" id="uploadEmpty">
+            <span class="upload-icon" aria-hidden="true">📷</span>
+            <span class="upload-text">Tap to upload a photo</span>
+            <span class="upload-hint">JPG, PNG or WebP · max 8MB</span>
+          </div>
+          <div class="upload-preview" id="uploadPreview" hidden>
+            <img id="previewImg" alt=" ">
+            <button type="button" class="replace-btn" id="replaceBtn">Add photo</button>
+          </div>
+        </div>
+        <p class="error-msg" id="err-photo" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="nameInput">Name</label>
+        <input type="text" id="nameInput" maxlength="40" placeholder="Enter Your Name" autocomplete="name">
+        <p class="error-msg" id="err-name" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="roleInput">Role</label>
+        <input type="text" id="roleInput" maxlength="30" placeholder="Enter The Role" list="roleSuggestions">
+        <datalist id="roleSuggestions">
+          <option value="AI/ML Engineer">
+          <option value="Full Stack Developer">
+          <option value="Data Scientist">
+          <option value="Designer">
+          <option value="Backend Engineer">
+          <option value="Product Manager">
+          <option value="DevOps Engineer">
+        </datalist>
+        <p class="error-msg" id="err-role" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="teamInput">Team</label>
+        <input type="text" id="teamInput" maxlength="30" placeholder="Enter The Team Name" autocomplete="off">
+        <p class="error-msg" id="err-team" role="alert"></p>
+      </div>
+
+      <button type="submit" class="btn-generate">GENERATE MY ID</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ RESULT ============ -->
+<section id="result-section" class="result-section" hidden>
+  <div class="result-wrap">
+    <h2 class="result-heading">Your ID is ready! 🎉</h2>
+
+    <div class="canvas-frame">
+      <canvas id="idCanvas"></canvas>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" class="btn-download" id="downloadBtn">⬇ DOWNLOAD ID</button>
+      <button type="button" class="btn-print" id="printBtn">🖨 PRINT ID</button>
+      <button type="button" class="btn-again" id="againBtn">Make another</button>
+    </div>
+    <p class="privacy-note">Your photo never leaves your device — everything is generated right here in your browser.</p>
+  </div>
+</section>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
